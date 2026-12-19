@@ -19,3 +19,13 @@ I'm committed to continuous learning and always keep up with new tools, techniqu
 | | _First writeups coming soon_ | | | |
 
 The [example writeup](src/content/writeups/tryhackme/example-writeup/index.md) shows the format. It is not a real lab.
+
+## What is in this repository
+
+| Path | Contents |
+| ---- | -------- |
+| `src/content/writeups/` | Writeups in Markdown, grouped by platform, with numbered screenshots such as `01-recon-nmap-scan.png` |
+| `src/data/cv.ts` | Education, certifications, experience and skills shown on the site |
+| `templates/WRITEUP_TEMPLATE.md` | Structure every writeup follows |
+| `src/content.config.ts` | Frontmatter schema, validated on every build |
+| `scripts/ascii.mjs` | Converts the portrait and name to ASCII |
