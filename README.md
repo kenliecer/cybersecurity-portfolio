@@ -6,7 +6,7 @@ My cybersecurity CV and lab writeups, published at [sec.kenliecer.com](https://s
 
 I'm Kenneth Guerra, a systems engineer with a specialization in cybersecurity, focused on security analysis and pentesting. What drives me is finding better ways to protect the security and privacy of people and companies.
 
-I bring an analytical, data-driven approach to problem solving. I dig into the details, look for patterns and anomalies, and turn findings into clear action plans. My programming skills let me understand how applications are built and how they can be broken.
+I bring an analytical, data-driven approach to problem solving. I dig into the details, look for patterns and anomalies, and turn findings into clear action plans.
 
 I'm committed to continuous learning and always keep up with new tools, techniques and threats in this constantly changing field. I'm looking to join a cybersecurity team where my technical skills, curiosity and communication can help strengthen its clients' defenses.
 
