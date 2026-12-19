@@ -1,0 +1,60 @@
+---
+import dots from '../assets/portrait-dots.txt?raw';
+import lines from '../assets/portrait-lines.txt?raw';
+import shade from '../assets/portrait-shade.txt?raw';
+---
+
+<div class="portrait" role="img" aria-label="ASCII caricature of Ken, winking">
+	<pre class="dots" aria-hidden="true" set:text={dots} />
+	<pre class="shade" aria-hidden="true" set:text={shade} />
+	<pre class="lines" aria-hidden="true" set:text={lines} />
+	<canvas aria-hidden="true"></canvas>
+</div>
+
+<script>
+	import { animatePortrait } from '../lib/portrait';
+
+	const portrait = document.querySelector<HTMLElement>('.portrait');
+	if (portrait) animatePortrait(portrait);
+</script>
+
+<style>
+	.portrait {
+		position: relative;
+		display: grid;
+		width: 57.6em;
+		font-size: calc(100cqi / 57.6);
+	}
+	pre {
+		grid-area: 1 / 1;
+		margin: 0;
+		overflow: hidden;
+		font-size: inherit;
+		line-height: 1;
+	}
+	.dots {
+		color: var(--line);
+	}
+	.shade {
+		color: var(--shade);
+	}
+	.lines {
+		color: var(--green);
+		font-weight: 700;
+	}
+	canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		visibility: hidden;
+	}
+	@media screen {
+		.animated pre {
+			visibility: hidden;
+		}
+		.animated canvas {
+			visibility: visible;
+		}
+	}
+</style>

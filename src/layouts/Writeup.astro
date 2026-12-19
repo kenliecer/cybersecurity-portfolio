@@ -1,0 +1,51 @@
+---
+import FormattedDate from '../components/FormattedDate.astro';
+import type { Writeup } from '../lib/writeups';
+import Base from './Base.astro';
+
+type Props = Writeup['data'];
+
+const { title, date, platform, category, difficulty, tags, tools, summary, draft } = Astro.props;
+const facts = [
+	['platform', platform],
+	['category', category],
+	['difficulty', difficulty],
+	['tools', tools.join(', ')],
+	['tags', tags.join(', ')],
+].filter(([, value]) => value);
+---
+
+<Base title={title} description={summary}>
+	<article class="page">
+		<p><a href="/writeups/">cd ../writeups</a></p>
+		<h1>{title}</h1>
+		<p class="summary">{summary}</p>
+		<dl>
+			<div><dt>date</dt><dd><FormattedDate date={date} /></dd></div>
+			{facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}
+			{draft && <div><dt>status</dt><dd>draft</dd></div>}
+		</dl>
+		<div class="prose"><slot /></div>
+	</article>
+</Base>
+
+<style>
+	.summary {
+		font-size: 1.125rem;
+	}
+	dl {
+		margin: 2rem 0 3rem;
+		padding: 1rem 0;
+		border-block: 1px dashed var(--line);
+	}
+	dl div {
+		display: grid;
+		grid-template-columns: 8rem minmax(0, 1fr);
+	}
+	dt {
+		color: var(--dim);
+	}
+	dd {
+		margin: 0;
+	}
+</style>

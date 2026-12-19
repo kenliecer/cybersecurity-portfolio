@@ -1,0 +1,15 @@
+---
+import { render } from 'astro:content';
+import WriteupLayout from '../../layouts/Writeup.astro';
+import { getWriteups } from '../../lib/writeups';
+
+export async function getStaticPaths() {
+	const writeups = await getWriteups();
+	return writeups.map((writeup) => ({ params: { slug: writeup.id }, props: { writeup } }));
+}
+
+const { writeup } = Astro.props;
+const { Content } = await render(writeup);
+---
+
+<WriteupLayout {...writeup.data}><Content /></WriteupLayout>

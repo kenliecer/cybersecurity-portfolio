@@ -1,0 +1,41 @@
+---
+import type { Entry } from '../data/cv';
+
+interface Props {
+	entries: Entry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul>
+	{
+		entries.map(({ title, place, period, details, url }) => (
+			<li>
+				<h3>{url ? <a href={url}>{title}</a> : title}</h3>
+				{(place || period) && <p class="meta">{[place, period].filter(Boolean).join(' / ')}</p>}
+				{details?.map((detail) => <p>{detail}</p>)}
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	ul {
+		display: grid;
+		gap: 1.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	h3 {
+		margin: 0;
+		font-size: 1.125rem;
+	}
+	p {
+		margin: 0.25rem 0 0;
+	}
+	.meta {
+		color: var(--dim);
+	}
+</style>

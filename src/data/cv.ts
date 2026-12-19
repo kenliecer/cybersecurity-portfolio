@@ -1,0 +1,49 @@
+export interface Entry {
+	title: string;
+	place?: string;
+	period?: string;
+	details?: string[];
+	url?: string;
+}
+
+export interface SkillGroup {
+	name: string;
+	items: string[];
+}
+
+interface Cv {
+	name: string;
+	role: string;
+	about: string[];
+	education: Entry[];
+	certifications: Entry[];
+	experience: Entry[];
+	skills: SkillGroup[];
+	links: { label: string; text: string; url: string }[];
+}
+
+export const cv: Cv = {
+	name: 'Kenneth Guerra',
+	role: 'Systems engineer with an emphasis on information security.',
+	about: [
+		'I am Kenneth Guerra, a systems engineer with a specialization in cybersecurity, focused on security analysis and pentesting. What drives me is finding better ways to protect the security and privacy of people and companies.',
+		'I bring an analytical, data-driven approach to problem solving. I dig into the details, look for patterns and anomalies, and turn findings into clear action plans. My programming skills let me understand how applications are built and how they can be broken.',
+		"I am committed to continuous learning and always keep up with new tools, techniques and threats in this constantly changing field. I am looking to join a cybersecurity team where my technical skills, curiosity and communication can help strengthen its clients' defenses.",
+	],
+	education: [{ title: 'Systems Engineering', details: ['Emphasis on information security'] }],
+	certifications: [
+		{ title: 'Google Cybersecurity Certificate', period: 'In progress' },
+		{
+			title: 'Foundations of Cybersecurity',
+			place: 'Google, Coursera',
+			period: 'Completed December 2026',
+			url: 'https://www.coursera.org/account/accomplishments/verify/BOG364H8PAO6',
+		},
+	],
+	experience: [],
+	skills: [],
+	links: [
+		{ label: 'github', text: 'github.com/kenliecer', url: 'https://github.com/kenliecer' },
+		{ label: 'website', text: 'kenliecer.com', url: 'https://kenliecer.com' },
+	],
+};

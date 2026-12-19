@@ -1,0 +1,24 @@
+---
+import { cv } from '../data/cv';
+---
+
+<footer>
+	<p>&copy; {new Date().getFullYear()} {cv.name}</p>
+	<p><a href="/rss.xml">rss</a></p>
+</footer>
+
+<style>
+	footer {
+		display: flex;
+		justify-content: space-between;
+		width: var(--wide);
+		margin: 5rem auto 0;
+		padding: 1.25rem 0 2rem;
+		border-top: 1px dashed var(--line);
+		color: var(--dim);
+		font-size: 0.875rem;
+	}
+	p {
+		margin: 0;
+	}
+</style>

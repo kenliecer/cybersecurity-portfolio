@@ -1,0 +1,51 @@
+---
+interface Props {
+	title: string;
+	id?: string;
+}
+
+const { title, id } = Astro.props;
+---
+
+<section id={id}>
+	<h2><span aria-hidden="true">[ </span>{title}<span aria-hidden="true"> ]</span></h2>
+	<slot />
+</section>
+
+<style>
+	section {
+		position: relative;
+		padding: 2rem clamp(1rem, 3vw, 1.75rem) 1.5rem;
+		border: 1px dashed var(--line);
+	}
+	section::before,
+	section::after {
+		position: absolute;
+		left: -0.3em;
+		right: -0.3em;
+		content: '+ +' / '';
+		text-align-last: justify;
+		pointer-events: none;
+		color: var(--dim);
+		line-height: 1;
+	}
+	section::before {
+		top: -0.55em;
+	}
+	section::after {
+		bottom: -0.45em;
+	}
+	h2 {
+		position: absolute;
+		top: -0.8em;
+		left: 1rem;
+		margin: 0;
+		padding: 0 0.5rem;
+		font-size: 1rem;
+		line-height: 1.6;
+		background: var(--bg);
+	}
+	h2 span {
+		color: var(--dim);
+	}
+</style>

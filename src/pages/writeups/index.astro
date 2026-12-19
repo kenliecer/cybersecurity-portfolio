@@ -1,0 +1,34 @@
+---
+import WriteupList from '../../components/WriteupList.astro';
+import Base from '../../layouts/Base.astro';
+import { getWriteups, groupByPlatform } from '../../lib/writeups';
+
+const groups = groupByPlatform(await getWriteups());
+---
+
+<Base title="Writeups" description="Cybersecurity lab writeups by Kenneth Guerra, grouped by platform.">
+	<div class="page">
+		<h1>Writeups</h1>
+		{groups.length === 0 && <p>First writeups coming soon.</p>}
+		{
+			groups.map(([platform, writeups]) => (
+				<section>
+					<h2>{platform}</h2>
+					<WriteupList writeups={writeups} />
+				</section>
+			))
+		}
+	</div>
+</Base>
+
+<style>
+	section {
+		margin-top: 3rem;
+	}
+	h2 {
+		margin: 0;
+		padding-bottom: 0.75rem;
+		border-bottom: 1px solid var(--green);
+		font-size: 1.375rem;
+	}
+</style>

@@ -1,0 +1,63 @@
+---
+import type { Writeup } from '../lib/writeups';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	writeups: Writeup[];
+	heading?: 'h2' | 'h3';
+}
+
+const { writeups, heading: Heading = 'h3' } = Astro.props;
+---
+
+<ul>
+	{
+		writeups.map(({ id, data }) => (
+			<li>
+				<FormattedDate date={data.date} />
+				<div>
+					<Heading>
+						<a href={`/writeups/${id}/`}>{data.title}</a>
+						{data.draft && <span class="draft">[draft]</span>}
+					</Heading>
+					<p>{data.summary}</p>
+					<p class="meta">{[data.platform, data.category, data.difficulty].filter(Boolean).join(' / ')}</p>
+				</div>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		display: grid;
+		grid-template-columns: 8rem minmax(0, 1fr);
+		padding: 1rem 0;
+	}
+	li + li {
+		border-top: 1px dashed var(--line);
+	}
+	h2,
+	h3 {
+		margin: 0;
+		font-size: 1.125rem;
+	}
+	p {
+		margin: 0.25rem 0 0;
+	}
+	li :global(time),
+	.meta,
+	.draft {
+		color: var(--dim);
+	}
+	@media (max-width: 40rem) {
+		li {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

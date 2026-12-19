@@ -1,0 +1,30 @@
+# build output
+dist/
+.astro/
+.wrangler/
+
+# dependencies
+node_modules/
+
+# logs
+*.log
+
+# secrets and lab files
+.env*
+.dev.vars*
+*.ovpn
+*.pem
+*.key
+*.kdbx
+*.pcap
+*.pcapng
+
+# local files
+*.local.md
+/repo.docx
+/toon.JPG
+
+# editors and macOS
+.DS_Store
+.idea/
+.vscode/

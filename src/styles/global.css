@@ -1,0 +1,169 @@
+:root {
+	color-scheme: dark;
+	--bg: #041009;
+	--text: #c9f7d7;
+	--green: #3dff7f;
+	--dim: #5bb87c;
+	--shade: #1f7040;
+	--line: #2b7d4a;
+	--wide: min(76rem, 100% - 2rem);
+	--prose: min(46rem, 100% - 2rem);
+	--mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-padding-top: 5rem;
+	background: var(--bg);
+}
+
+body {
+	margin: 0;
+	color: var(--text);
+	font: 1rem/1.65 var(--mono);
+	overflow-wrap: break-word;
+}
+
+body::after {
+	position: fixed;
+	inset: 0;
+	z-index: 3;
+	pointer-events: none;
+	content: '';
+	background: repeating-linear-gradient(rgb(0 0 0 / 0.16) 0 1px, transparent 1px 3px);
+}
+
+h1,
+h2,
+h3,
+h4 {
+	color: var(--green);
+	line-height: 1.25;
+}
+
+a {
+	color: var(--green);
+	text-underline-offset: 0.25em;
+}
+
+a:hover {
+	color: var(--bg);
+	background: var(--green);
+}
+
+:focus-visible {
+	outline: 2px solid var(--green);
+	outline-offset: 3px;
+}
+
+::selection {
+	color: var(--bg);
+	background: var(--green);
+}
+
+pre,
+code {
+	font-family: var(--mono);
+}
+
+.skip {
+	position: absolute;
+	left: -999rem;
+	z-index: 4;
+}
+
+.skip:focus {
+	left: 0;
+	padding: 0.5rem 1rem;
+	background: var(--bg);
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.page {
+	width: var(--prose);
+	margin: 3rem auto 0;
+}
+
+.page h1 {
+	margin: 1.5rem 0 1rem;
+	font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.prose h2 {
+	margin: 3rem 0 1rem;
+	font-size: 1.5rem;
+}
+
+.prose h2::before {
+	content: '## ' / '';
+	color: var(--dim);
+}
+
+.prose h3 {
+	margin: 2rem 0 0.75rem;
+	font-size: 1.125rem;
+}
+
+.prose img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border: 1px solid var(--line);
+}
+
+.prose pre {
+	padding: 1rem;
+	overflow-x: auto;
+	border: 1px dashed var(--line);
+	background: #020905 !important;
+	font-size: 0.875rem;
+}
+
+.prose :not(pre) > code {
+	color: var(--green);
+}
+
+.prose table {
+	display: block;
+	overflow-x: auto;
+	border-collapse: collapse;
+}
+
+.prose :is(th, td) {
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--line);
+	text-align: left;
+}
+
+.prose blockquote {
+	margin: 1.5rem 0;
+	padding: 0.25rem 1.25rem;
+	border: 1px dashed var(--line);
+}
+
+@media print {
+	:root {
+		--bg: #fff;
+		--text: #000;
+		--green: #000;
+		--dim: #444;
+		--line: #999;
+	}
+
+	body::after,
+	body > header,
+	footer {
+		display: none;
+	}
+}
