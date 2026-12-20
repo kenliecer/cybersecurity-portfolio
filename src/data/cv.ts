@@ -4,6 +4,7 @@ export interface Entry {
 	period?: string;
 	details?: string[];
 	url?: string;
+	courses?: Entry[];
 }
 
 export interface SkillGroup {
@@ -38,18 +39,22 @@ export const cv: Cv = {
 		},
 	],
 	certifications: [
-		{ title: 'Google Cybersecurity Certificate', period: 'In progress' },
 		{
-			title: 'Foundations of Cybersecurity',
+			title: 'Google Cybersecurity Certificate',
 			place: 'Google, Coursera',
-			period: 'Completed December 2026',
-			url: 'https://www.coursera.org/account/accomplishments/verify/BOG364H8PAO6',
-		},
-		{
-			title: 'Play It Safe: Manage Security Risks',
-			place: 'Google, Coursera',
-			period: 'Completed December 2026',
-			url: 'https://www.coursera.org/account/accomplishments/verify/3ZNL2HQ15ZJI',
+			period: 'In progress',
+			courses: [
+				{
+					title: 'Foundations of Cybersecurity',
+					period: 'Completed December 2026',
+					url: 'https://www.coursera.org/account/accomplishments/verify/BOG364H8PAO6',
+				},
+				{
+					title: 'Play It Safe: Manage Security Risks',
+					period: 'Completed December 2026',
+					url: 'https://www.coursera.org/account/accomplishments/verify/3ZNL2HQ15ZJI',
+				},
+			],
 		},
 	],
 	experience: [],
