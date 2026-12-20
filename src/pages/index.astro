@@ -34,8 +34,11 @@ const recent = (await getWriteups()).slice(0, 5);
 				<div class="about">{cv.about.map((paragraph) => <p>{paragraph}</p>)}</div>
 			</Panel>
 		</div>
-		<Panel title="education" id="education"><EntryList entries={cv.education} /></Panel>
-		<Panel title="certifications" id="certifications"><EntryList entries={cv.certifications} /></Panel>
+		<div class="full">
+			<Panel title="education" id="education">
+				<EntryList entries={[...cv.education, ...cv.certifications]} />
+			</Panel>
+		</div>
 		{
 			cv.experience.length > 0 && (
 				<div class="full">

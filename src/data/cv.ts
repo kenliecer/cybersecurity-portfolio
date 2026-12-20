@@ -30,7 +30,13 @@ export const cv: Cv = {
 		'I bring an analytical, data-driven approach to problem solving. I dig into the details, look for patterns and anomalies, and turn findings into clear action plans.',
 		"I am committed to continuous learning and always keep up with new tools, techniques and threats in this constantly changing field. I am looking to join a cybersecurity team where my technical skills, curiosity and communication can help strengthen its clients' defenses.",
 	],
-	education: [{ title: 'Systems Engineering', details: ['Emphasis on information security'] }],
+	education: [
+		{
+			title: 'Systems Engineering',
+			place: 'Universidad del Istmo',
+			details: ['Emphasis on information security'],
+		},
+	],
 	certifications: [
 		{ title: 'Google Cybersecurity Certificate', period: 'In progress' },
 		{
