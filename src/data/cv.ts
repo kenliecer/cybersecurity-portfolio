@@ -39,6 +39,12 @@ export const cv: Cv = {
 			period: 'Completed December 2026',
 			url: 'https://www.coursera.org/account/accomplishments/verify/BOG364H8PAO6',
 		},
+		{
+			title: 'Play It Safe: Manage Security Risks',
+			place: 'Google, Coursera',
+			period: 'Completed December 2026',
+			url: 'https://www.coursera.org/account/accomplishments/verify/3ZNL2HQ15ZJI',
+		},
 	],
 	experience: [],
 	skills: [],
